@@ -106,3 +106,11 @@ body { margin: 0; background: #241713; }
 .external-video iframe { width:100%; height:100%; border:0; }
 .external-video a { color:#f9f4e9; text-align:center; font:1.2cqw Arial; padding:.6cqw; }
 .project-link { position:absolute; right:2%; bottom:2%; background:#f9f4e9; color:#74251d; padding:.7cqw 1cqw; font:600 1.4cqw Arial; border-radius:4px; }
+.children-link {
+  color: #fff7e9; padding: 8px 12px; font: 600 14px/1.3 Arial, sans-serif;
+  text-underline-offset: .2em;
+}
+.is-paged .children-link { position: absolute; bottom: 1%; right: 1%; background: #81271f; border-radius: 4px; }
+#church-concept:not(.is-paged) #slide-1 .children-link { grid-area: 3 / 1; justify-self: start; }
+#church-concept:not(.is-paged) #slide-1 .material { grid-row: 4; }
+#church-concept:not(.is-paged) #slide-1 .transcript { grid-row: 5; }

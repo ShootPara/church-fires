@@ -1,0 +1,128 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --ink: #26221f;
+  --brick: #72392e;
+  --muted: #5c524a;
+  --rule: #ad9e8e;
+  --soft: #f4f0e9;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.4;
+}
+body { margin: 0; background: #e9e5de; }
+.screen-nav, .sheet { width: min(100%, 8.5in); margin: 0 auto; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.screen-nav {
+  display: flex; flex-wrap: wrap; gap: .6rem 1.4rem;
+  padding: .8rem 1rem; font-size: 1rem;
+}
+a { color: var(--brick); text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid #236497; outline-offset: 3px; }
+.sheet {
+  margin-bottom: 1rem; padding: .48in .63in .41in; background: white;
+  min-height: 11in; display: flex; flex-direction: column;
+}
+.mast { border-top: 4px solid var(--brick); padding-top: .12in; }
+.eyebrow, .stop, .prompt-label {
+  font-size: 9pt; font-weight: 700; letter-spacing: .075em;
+  text-transform: uppercase; color: var(--brick);
+}
+.eyebrow { margin: 0 0 .05in; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, .sheet-title, .teacher h3, .kid-section h3 {
+  font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+}
+h1, .sheet-title { font-size: 29pt; line-height: 1.08; letter-spacing: -.035em; }
+figcaption { color: var(--muted); font-size: 9.5pt; line-height: 1.3; }
+.page-foot {
+  margin-top: auto; padding-top: .10in; border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1em; color: var(--muted); font-size: 8.5pt; line-height: 1.25;
+}
+.page-foot > :last-child { white-space: nowrap; }
+.lesson-note { margin: .12in 0 .04in; font-size: 11pt; }
+.teacher { font-size: 12pt; line-height: 1.36; }
+.teacher section { border-top: 1px solid var(--rule); margin-top: .13in; padding-top: .10in; }
+.teacher .range { float: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.print-page { display: none; }
+.teacher h3 { margin: .02in 0 .04in; line-height: 1.16; font-size: 17.5pt; letter-spacing: -.02em; }
+.teacher .action {
+  margin-top: .055in; padding-left: .105in; border-left: 2px solid var(--rule);
+  font-size: 10.75pt; color: #413b34;
+}
+.teacher .page-foot { margin-top: auto; }
+.teacher section:last-of-type { margin-bottom: .18in; }
+.remembrance { display: grid; grid-template-columns: 2.6in 1fr; align-items: center; gap: .19in; margin: .11in 0; }
+.teacher-portraits { display: flex; gap: .18in; }
+.teacher-portraits figure { text-align: center; }
+.teacher-portraits img { object-fit: contain; height: 1.88in; width: 1.2in; display: block; margin: 0 auto .03in; }
+.teacher-portraits figcaption { color: var(--ink); font-weight: 600; }
+.reference { margin: .05in 0 .18in; font-size: 10pt; color: var(--muted); }
+.reference strong { color: var(--ink); }
+.kids { font-size: 13pt; line-height: 1.35; }
+.kids .mast { margin-bottom: .03in; }
+.name-line { display: flex; gap: .12in; align-items: baseline; margin-top: .09in; font-size: 12pt; }
+.name-line input {
+  width: min(100%, 3.4in); color: var(--ink); background: transparent;
+  border: 0; border-bottom: 1px solid var(--rule); font: inherit; border-radius: 0;
+}
+.kid-section { margin: .11in 0 0; padding-top: .075in; border-top: 1px solid var(--rule); }
+.kid-section h3 { font-size: 18.5pt; line-height: 1.16; margin: .02in 0 .035in; letter-spacing: -.02em; }
+.kid-section p + p { margin-top: .045in; }
+.drawing-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: .18in; margin: .09in 0 .04in; }
+.drawing-row figure img { width: 100%; height: auto; display: block; }
+.drawing-row figcaption, .garden figcaption { margin-top: .04in; }
+.draw-panel { display: flex; flex-direction: column; gap: .04in; }
+.draw-panel label, .garden label { font-weight: 600; font-size: 11.5pt; }
+.draw-panel textarea { flex: 1 1 auto; min-height: 1.35in; border: 1px dashed var(--muted); }
+textarea {
+  resize: vertical; width: 100%; padding: .05in .07in; font: inherit;
+  color: var(--ink); background: white; border-radius: 0;
+}
+.write-line { height: .4in; min-height: .4in; border: 0; border-bottom: 1px solid var(--rule); }
+.write-more { height: 1.04in; min-height: .76in; border: 1px solid var(--rule); }
+.choices { display: flex; flex-wrap: wrap; align-items: baseline; gap: .05in .23in; margin: .085in 0 .03in; }
+.choices label, .claim-options label { white-space: nowrap; }
+.choices input, .claim-options input { accent-color: var(--brick); width: 1em; height: 1em; margin: 0 .01in 0 0; vertical-align: -.05em; }
+.kids fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
+.kids fieldset legend { padding: 0; }
+.kids .page-foot { margin-top: auto; }
+.kids .kid-section:last-of-type { margin-bottom: .16in; }
+.claim { padding: .065in 0; }
+.claim + .claim { border-top: 1px dotted var(--rule); }
+.claim legend { float: left; width: 52%; margin-right: 3%; }
+.claim-options { display: flex; gap: .12in; font-size: 11.5pt; padding-top: .02in; }
+.claim:after { content: ""; display: block; clear: both; }
+.garden { display: grid; grid-template-columns: 1fr 1.6fr; gap: .16in; margin: .08in 0 .04in; }
+.garden img { width: 100%; height: auto; display: block; }
+.garden p { font-size: 12pt; }
+.prompt-label { display: block; }
+@media screen and (max-width: 650px) {
+  .sheet { padding: 1.2rem 1rem; min-height: auto; }
+  .page-foot { margin-top: 1rem; }
+  .teacher section, .kid-section { padding-top: .8rem; margin-top: .9rem; }
+  h1, .sheet-title { font-size: 2rem; }
+  .drawing-row, .garden, .remembrance { grid-template-columns: 1fr; }
+  .garden figure { max-width: 24rem; }
+  .draw-panel textarea { flex: none; height: 1.5in; }
+  .claim legend { float: none; width: 100%; margin: 0; }
+  .claim-options { margin: .3rem 0 .5rem; }
+}
+@page { size: letter; margin: .46in .62in .42in; }
+@media print {
+  :root { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: white; }
+  .screen-nav, .lesson-jump { display: none; }
+  .print-page { display: inline; }
+  .sheet {
+    width: 100%; min-height: 10.1in; margin: 0; padding: 0; box-shadow: none;
+    break-after: page;
+  }
+  .sheet:last-child { break-after: auto; }
+  textarea { resize: none; }
+  .teacher section, .kid-section, figure { break-inside: avoid; }
+}
