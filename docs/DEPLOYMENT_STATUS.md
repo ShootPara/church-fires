@@ -1,4 +1,17 @@
-# Deployment status - November 11, 2026
+# Deployment status
+
+## December 3, 2026 · Children’s edition
+
+The original cover now opens a ten-page lesson for ages 7–11. Teachers can read or print the timed script and give each student a double-sided handout. [Live lesson](https://shootpara.github.io/church-fires/children/) · [Teacher script](https://shootpara.github.io/church-fires/children/teacher-script.html) · [Student handout](https://shootpara.github.io/church-fires/children/kids-handout.html)
+
+GitHub Pages deployed content commit `d2d57e03baaa12259851c07ab92647b917f04a14`. The first run uploaded the artifact, then failed to find it during deployment. A fresh run of the same commit passed build, validation, upload and deployment. [Pull request](https://github.com/ShootPara/church-fires/pull/1) · [Successful Pages run](https://github.com/ShootPara/church-fires/actions/runs/47252259354)
+
+- Opened the public cover link with keyboard navigation, followed all ten pages, used the contents menu, and followed a source link back to the original March 24 investigation. Checked the public HTML and PDF links and the handout’s labeled fields.
+- Checked every story page at 1366×768, 1280×720 and 1024×768. The pictures, prompts and page controls fit in the projected view. Checked narrow layouts at 390 and 320 CSS pixels. The local copy also opened with the network disabled, and the original cover link worked in a JavaScript-disabled browser.
+- Matched the public PDFs byte for byte to the reviewed copies. Rendered all three teacher pages and both student pages. A fresh Letter print from each HTML version produced the same page count and page text. The ten teacher cues span 15 minutes, including discussion and handout time. Actual classroom timing and physical-phone use remain untested.
+- Checked the original player’s opening audio, selected article recordings and transcripts, the two recordings on slide 44, direct YouTube timestamps, local video, fullscreen, and the final repository link. The adult HTML gained a single cover link. The original media and player script matched the pre-release build.
+
+## November 11, 2026 · Original presentation
 
 - Live site: https://shootpara.github.io/church-fires/
 - Repository: https://github.com/ShootPara/church-fires
@@ -6,7 +19,7 @@
 - Successful GitHub Actions run: https://github.com/ShootPara/church-fires/actions/runs/43058904242
 - Pages configuration: GitHub Actions workflow, public HTTPS, no custom domain.
 
-## Verified
+### Verified
 
 A new local Git clone containing only committed files built and passed `scripts/validate_site.py dist`. No credentials, Drive mount, ignored exports or third-party Python packages were used. The same build/validator passed on the GitHub Linux runner. Actions upload and Pages deployment completed successfully.
 
