@@ -26,10 +26,15 @@ A normal task starts with `git status`, reading the requested files, `python scr
 | Base approved style | `design/presentation-layout.css` |
 | Explicit-layout rendering | `scripts/render_slide_layout.py` |
 | Static composition, copy and provenance | `scripts/build_site.py` |
+| Children’s story text, named pictures, and references to the original slides and articles | `sources/children.json` |
+| Children’s pages and navigation | `scripts/build_children.py`, `site/children.html`, `site/children.css`, `site/children.js` |
+| Timed teacher script, student handout and their print editions | `sources/classroom/` |
 | Last-page GitHub link | `project_link` in `scripts/build_site.py` |
 | Deployment | `.github/workflows/pages.yml` |
 
 `build_site.py` writes hashed assets plus `asset-manifest.json` and `visible-assets.json`. It prunes only obsolete hashed assets in the chosen output's assets directory. It does not edit source media. Use `--output dist` for production; the default `ignore/named-presentation` supports Brian's old preview link. Never hand-edit either output.
+
+The children’s edition opens from the first slide and uses the same named archival images. Its ten stops correspond to the page cues in the teacher script and student handout. When revising a stop, check its cue, activity and source links. When classroom copy changes, print the rebuilt classroom HTML to US Letter PDF at 100% with CSS page sizing, background graphics on and browser headers and footers off. Inspect all three teacher pages and both sides of the student sheet before replacing the PDFs in `sources/classroom/`. Ordinary builds copy the reviewed PDFs directly.
 
 ## Implementing a bounded change
 

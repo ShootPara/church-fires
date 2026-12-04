@@ -7,6 +7,7 @@ from html import escape
 from pathlib import Path
 from shutil import copyfile
 from render_slide_layout import render_layout
+from build_children import build_children
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
@@ -112,8 +113,9 @@ for slide in slides:
             reading += ''.join(f'<p>{escape(p)}</p>' for p in script_text.split('\n\n')) + '</section>'
         reading += '</section>'
     project_link = '<a class="project-link" href="https://github.com/ShootPara/church-fires" target="_blank" rel="noopener noreferrer">View or clone this project on GitHub</a>' if n == 101 else ''
+    children_link = '<a class="children-link" href="children/index.html">Children’s edition</a>' if n == 1 else ''
     pages.append(f'<article id="slide-{n}" data-source="{escape(slide["slide_id"])}" class="stage">'
-                 f'<div class="slide-frame"><div class="slide-canvas">{render_layout(layouts[n], urls, video)}{cover_speaker}{project_link}</div></div>{audio_html}'
+                 f'<div class="slide-frame"><div class="slide-canvas">{render_layout(layouts[n], urls, video)}{cover_speaker}{project_link}</div></div>{children_link}{audio_html}'
                  f'<header><span>Kalamazoo Church Fires</span><span>{escape(chapter)}</span></header>'
                  f'<div class="heading"><h2>{escape(title)}</h2></div>'
                  f'<div class="material">{body}<div class="media" style="--columns:{min(4,max(1,len(images)))}">{evidence}</div></div>'
@@ -125,6 +127,7 @@ template = (root / "site/presentation.html").read_text(encoding="utf-8")
 copyfile(root / "design/presentation-layout.css", out / "layout.css")
 for file in ("presentation.css", "presentation.js"):
     copyfile(root / "site" / file, out / file)
+build_children(root, out, urls, titles)
 (out / "asset-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 visible = [{"slide": row["slide"], "object": element["id"], **next(item for item in manifest if item["source"] == element["source"])}
            for row in layouts.values() for element in row["elements"] if element.get("source") and not (row["slide"] in [19,20] and element["kind"] == "video")]

@@ -8,6 +8,8 @@ The site includes 101 presentation pages, named historical images, 27 final audi
 
 ## A church member starting from scratch
 
+The small **Children’s edition** link on the opening slide opens `children/index.html`. Its classroom materials include a timed teacher script and a two-sided student handout, each available as HTML and PDF. All ten story pages and both printables also work in a portable copy of `dist/`. Before publishing changes to the lesson, follow the link from the original cover, turn through the story, and open both printables.
+
 1. Install Git and Python 3.12 or later. Open Terminal/PowerShell in a folder where you want the project.
 2. Run `git clone https://github.com/ShootPara/church-fires.git`, then `cd church-fires`.
 3. Open this folder in Codex. Ask it: "Read AGENTS.md, docs/DEPLOYMENT.md and docs/CODING_WORKER_HANDOFF.md. Check repository status, build and validate the existing website, then make only the change I describe. Do not redesign it or regenerate narration."

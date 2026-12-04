@@ -2,6 +2,8 @@
 
 A static, slide-style historical presentation with real newspaper clippings, article transcripts, local AI narration and church-model videos.
 
+The opening slide links to a [ten-page children’s edition](https://shootpara.github.io/church-fires/children/) for ages 7–11. Its [teacher script](https://shootpara.github.io/church-fires/children/teacher-script.html) and [student handout](https://shootpara.github.io/church-fires/children/kids-handout.html) follow the same 15-minute lesson. Both have printable PDFs. The student handout fits on one double-sided US Letter sheet.
+
 - Website: https://shootpara.github.io/church-fires/
 - Repository: https://github.com/ShootPara/church-fires
 - **New maintainer or coding agent:** start at [AGENTS.md](AGENTS.md), then [deployment instructions](docs/DEPLOYMENT.md) and the [coding-worker handoff](docs/CODING_WORKER_HANDOFF.md).
