@@ -62,6 +62,9 @@ materials = [children / filename for filename in ("teacher-script.html", "kids-h
 cover = html.split('<article id="slide-2"', 1)[0]
 assert 'href="children/index.html"' in cover, "Children’s link missing from the opening slide"
 
+assert 'class="cover-share" href="https://churchfires.slopcopy.com/"' in cover, "Missing cover share link"
+assert 'src="church-fires-qr.png"' in cover, "Missing cover QR code"
+
 pages = {path: Page(path) for path in [front, *stops, *materials]}
 for path, page in pages.items():
     for target, fragment in page.references:
