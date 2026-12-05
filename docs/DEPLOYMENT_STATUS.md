@@ -1,5 +1,9 @@
 # Deployment status
 
+## December 4, 2026 · Cover QR code
+
+The **Scan to share** QR code and its clickable link use [churchfires.slopcopy.com](https://churchfires.slopcopy.com/). After GitHub Pages deployed commit `966f8881a2e6b0680c29ac081b9a00d889e5ee15`, the public cover's QR decoded at six desktop, projector, and phone viewport sizes. The target redirected to the presentation and returned HTTP 200. [Successful Pages run](https://github.com/ShootPara/church-fires/actions/runs/47455466760)
+
 ## December 3, 2026 · Children’s edition
 
 The original cover now opens a ten-page lesson for ages 7–11. Teachers can read or print the timed script and give each student a double-sided handout. [Live lesson](https://shootpara.github.io/church-fires/children/) · [Teacher script](https://shootpara.github.io/church-fires/children/teacher-script.html) · [Student handout](https://shootpara.github.io/church-fires/children/kids-handout.html)
