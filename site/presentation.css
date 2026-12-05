@@ -114,3 +114,43 @@ body { margin: 0; background: #241713; }
 #church-concept:not(.is-paged) #slide-1 .children-link { grid-area: 3 / 1; justify-self: start; }
 #church-concept:not(.is-paged) #slide-1 .material { grid-row: 4; }
 #church-concept:not(.is-paged) #slide-1 .transcript { grid-row: 5; }
+
+.cover-share {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: max-content;
+  color: #fff7e9;
+  font: 600 12px/1.25 Arial, sans-serif;
+  text-decoration: none;
+}
+#church-concept .cover-share img {
+  width: 111px;
+  height: auto;
+  image-rendering: pixelated;
+}
+.cover-share:hover span { text-decoration: underline; }
+#church-concept .cover-share:focus-visible { outline: 2px solid #fff7e9; outline-offset: 4px; }
+#church-concept:not(.is-paged) #slide-1 .cover-share { grid-area: 3 / 1; justify-self: end; }
+.is-paged #slide-1 { container-type: size; }
+.is-paged .cover-share {
+  --cover-width: min(100cqw, 177.7778cqh);
+  --cover-height: calc(var(--cover-width) * .5625);
+  position: absolute;
+  left: calc(50% + var(--cover-width) * .37);
+  top: calc(50% + var(--cover-height) * .325);
+  transform: translate(-50%, -50%);
+}
+#church-concept.is-paged .cover-share img {
+  width: clamp(74px, calc(var(--cover-height) * .19), 148px);
+}
+@container (max-aspect-ratio: 4/5) and (min-height: 418px) and (max-width: 650px) {
+  .is-paged .cover-share {
+    left: min(50%, calc(100% - 205px));
+    top: calc(50% + var(--cover-height) / 2 + 12px);
+    transform: translateX(-50%);
+  }
+  #church-concept.is-paged .cover-share img {
+    width: clamp(74px, calc((100cqh - var(--cover-height)) / 2 - 36px), 111px);
+  }
+}

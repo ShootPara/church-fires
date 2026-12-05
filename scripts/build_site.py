@@ -113,9 +113,15 @@ for slide in slides:
             reading += ''.join(f'<p>{escape(p)}</p>' for p in script_text.split('\n\n')) + '</section>'
         reading += '</section>'
     project_link = '<a class="project-link" href="https://github.com/ShootPara/church-fires" target="_blank" rel="noopener noreferrer">View or clone this project on GitHub</a>' if n == 101 else ''
+    cover_share = (
+        '<a class="cover-share" href="https://churchfires.slopcopy.com/" '
+        'aria-label="Scan to share the presentation or open churchfires.slopcopy.com">'
+        '<img src="church-fires-qr.png" width="444" height="444" alt="">'
+        '<span>Scan to share</span></a>'
+    ) if n == 1 else ''
     children_link = '<a class="children-link" href="children/index.html">Children’s edition</a>' if n == 1 else ''
     pages.append(f'<article id="slide-{n}" data-source="{escape(slide["slide_id"])}" class="stage">'
-                 f'<div class="slide-frame"><div class="slide-canvas">{render_layout(layouts[n], urls, video)}{cover_speaker}{project_link}</div></div>{children_link}{audio_html}'
+                 f'<div class="slide-frame"><div class="slide-canvas">{render_layout(layouts[n], urls, video)}{cover_speaker}{project_link}</div></div>{children_link}{cover_share}{audio_html}'
                  f'<header><span>Kalamazoo Church Fires</span><span>{escape(chapter)}</span></header>'
                  f'<div class="heading"><h2>{escape(title)}</h2></div>'
                  f'<div class="material">{body}<div class="media" style="--columns:{min(4,max(1,len(images)))}">{evidence}</div></div>'
@@ -125,7 +131,7 @@ template = (root / "site/presentation.html").read_text(encoding="utf-8")
 (out / "index.html").write_text(template.replace("<!-- SLIDES -->", "".join(pages))
     .replace("<!-- OPTIONS -->", "".join(options)).replace("<!-- CHAPTERS -->", chapter_options), encoding="utf-8")
 copyfile(root / "design/presentation-layout.css", out / "layout.css")
-for file in ("presentation.css", "presentation.js"):
+for file in ("presentation.css", "presentation.js", "church-fires-qr.png"):
     copyfile(root / "site" / file, out / file)
 build_children(root, out, urls, titles)
 (out / "asset-manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
